@@ -5,16 +5,13 @@
    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
 >
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_Marketing">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_NetProfit">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#CategoryMovement"/>
-    <rdfs:label xml:lang="id">[DEMO] Marketing Sep 2026</rdfs:label>
-    <hasCategoryName>Marketing</hasCategoryName>
-    <hasCategoryAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6500000.0</hasCategoryAmount>
-    <hasCategoryGrowth rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.625</hasCategoryGrowth>
-    <hasProfitContribution rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-2500000.0</hasProfitContribution>
-    <hasContributionRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasContributionRank>
-    <isTopContributor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isTopContributor>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#NetProfit"/>
+    <rdfs:label xml:lang="id">[DEMO] NetProfit Sep 2026</rdfs:label>
+    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14000000.0</hasAmount>
+    <hasPeriodLabel>2026-09</hasPeriodLabel>
+    <hasSource>demo data</hasSource>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_09">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -52,21 +49,58 @@
     <hasCategoryMovement rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_OPEX"/>
     <hasDiagnosis rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Diagnosis"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Explanation">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Revenue">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Explanation"/>
-    <rdfs:comment>Reasoning path: GrossMarginDecline + COGSGrowthExceedsRevenue -&gt; MarginPressure</rdfs:comment>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Revenue"/>
+    <rdfs:label xml:lang="id">[DEMO] Revenue Sep 2026</rdfs:label>
+    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100000000</hasAmount>
+    <hasPeriodLabel>2026-09</hasPeriodLabel>
+    <hasSource>demo data</hasSource>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Advisory">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_Marketing">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Advisory"/>
-    <hasAdvisoryText>Periksa harga bahan dari supplier, bahan terbuang, dan komposisi penjualan; tinjau hasil promosi; periksa pengambilan prive, pembelian fasilitas, dan cicilan.</hasAdvisoryText>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#CategoryMovement"/>
+    <rdfs:label xml:lang="id">[DEMO] Marketing Sep 2026</rdfs:label>
+    <hasCategoryName>Marketing</hasCategoryName>
+    <hasCategoryAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6500000.0</hasCategoryAmount>
+    <hasCategoryGrowth rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.625</hasCategoryGrowth>
+    <hasProfitContribution rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-2500000.0</hasProfitContribution>
+    <hasContributionRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasContributionRank>
+    <isTopContributor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isTopContributor>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_08">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_COGS">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#CategoryMovement"/>
+    <rdfs:label xml:lang="id">[DEMO] COGS Sep 2026</rdfs:label>
+    <hasCategoryName>COGS</hasCategoryName>
+    <hasCategoryAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">46500000.0</hasCategoryAmount>
+    <hasCategoryGrowth rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.223684</hasCategoryGrowth>
+    <hasProfitContribution rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-8500000.0</hasProfitContribution>
+    <hasContributionRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasContributionRank>
+    <isTopContributor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isTopContributor>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_OPEX">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#FixedOPEX"/>
+    <rdfs:label xml:lang="id">[DEMO] OPEX Sep 2026</rdfs:label>
+    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32000000</hasAmount>
+    <hasPeriodLabel>2026-09</hasPeriodLabel>
+    <hasSource>demo data</hasSource>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_09">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Period"/>
-    <rdfs:label xml:lang="id">[DEMO] Agustus 2026</rdfs:label>
-    <hasPeriodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-01</hasPeriodStart>
+    <rdfs:label xml:lang="id">[DEMO] September 2026</rdfs:label>
+    <previousPeriod rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_08"/>
+    <hasPeriodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-01</hasPeriodStart>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Marketing">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#MarketingOPEX"/>
+    <rdfs:label xml:lang="id">[DEMO] Marketing Sep 2026</rdfs:label>
+    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6500000.0</hasAmount>
+    <hasPeriodLabel>2026-09</hasPeriodLabel>
+    <hasSource>demo data</hasSource>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_08">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -93,16 +127,11 @@
     <hasCashRunwayMonths rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.75</hasCashRunwayMonths>
     <hasRunwayMinimumMonths rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</hasRunwayMinimumMonths>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_COGS">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_08">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#CategoryMovement"/>
-    <rdfs:label xml:lang="id">[DEMO] COGS Sep 2026</rdfs:label>
-    <hasCategoryName>COGS</hasCategoryName>
-    <hasCategoryAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">46500000.0</hasCategoryAmount>
-    <hasCategoryGrowth rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.223684</hasCategoryGrowth>
-    <hasProfitContribution rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">-8500000.0</hasProfitContribution>
-    <hasContributionRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasContributionRank>
-    <isTopContributor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isTopContributor>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Period"/>
+    <rdfs:label xml:lang="id">[DEMO] Agustus 2026</rdfs:label>
+    <hasPeriodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-01</hasPeriodStart>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Depreciation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -112,20 +141,26 @@
     <hasPeriodLabel>2026-09</hasPeriodLabel>
     <hasSource>demo data</hasSource>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_OPEX">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_WarkopKusuma">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#FixedOPEX"/>
-    <rdfs:label xml:lang="id">[DEMO] OPEX Sep 2026</rdfs:label>
-    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32000000</hasAmount>
-    <hasPeriodLabel>2026-09</hasPeriodLabel>
-    <hasSource>demo data</hasSource>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Business"/>
+    <rdfs:label xml:lang="id">[DEMO] Warkop Kusuma</rdfs:label>
+    <hasState rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_08"/>
+    <hasState rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_09"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_09">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system-demo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Diagnosis">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Period"/>
-    <rdfs:label xml:lang="id">[DEMO] September 2026</rdfs:label>
-    <previousPeriod rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Period_2026_08"/>
-    <hasPeriodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-01</hasPeriodStart>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#FinancialDiagnosis"/>
+    <rdfs:label xml:lang="id">[DEMO] Diagnosis September 2026</rdfs:label>
+    <hasDiagnosisMessage>Omzet naik 11,1% tetapi untung bersih turun dari Rp17 juta ke Rp14 juta. Biaya bahan (COGS) naik 22,4%, lebih cepat dari omzet, sehingga margin kotor turun di bawah kebiasaan usaha ini; promosi juga naik 62,5%. Kenaikan harga bahan atau pergeseran produk yang terjual perlu dicek karena sistem belum membedakan keduanya. Kas turun Rp7 juta walau untung positif karena pembelian fasilitas Rp12 juta, prive Rp8 juta, dan cicilan pokok Rp2 juta.</hasDiagnosisMessage>
+    <hasConfidenceNote>Indikasi dari data yang dicatat; bukan nasihat keuangan resmi.</hasConfidenceNote>
+    <derivedFrom rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_NetProfit"/>
+    <hasExplanation rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Explanation"/>
+    <hasAdvisory rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Advisory"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Move_OPEX">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
@@ -138,6 +173,11 @@
     <hasContributionRank rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasContributionRank>
     <isTopContributor rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isTopContributor>
   </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Advisory">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Advisory"/>
+    <hasAdvisoryText>Periksa harga bahan dari supplier, bahan terbuang, dan komposisi penjualan; tinjau hasil promosi; periksa pengambilan prive, pembelian fasilitas, dan cicilan.</hasAdvisoryText>
+  </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_COGS">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
     <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#COGS"/>
@@ -146,49 +186,9 @@
     <hasPeriodLabel>2026-09</hasPeriodLabel>
     <hasSource>demo data</hasSource>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_WarkopKusuma">
+  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Explanation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Business"/>
-    <rdfs:label xml:lang="id">[DEMO] Warkop Kusuma</rdfs:label>
-    <hasState rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_08"/>
-    <hasState rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_State_2026_09"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_NetProfit">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#NetProfit"/>
-    <rdfs:label xml:lang="id">[DEMO] NetProfit Sep 2026</rdfs:label>
-    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14000000.0</hasAmount>
-    <hasPeriodLabel>2026-09</hasPeriodLabel>
-    <hasSource>demo data</hasSource>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Diagnosis">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#FinancialDiagnosis"/>
-    <rdfs:label xml:lang="id">[DEMO] Diagnosis September 2026</rdfs:label>
-    <hasDiagnosisMessage>Omzet naik 11,1% tetapi untung bersih turun dari Rp17 juta ke Rp14 juta. Biaya bahan (COGS) naik 22,4%, lebih cepat dari omzet, sehingga margin kotor turun di bawah kebiasaan usaha ini; promosi juga naik 62,5%. Kenaikan harga bahan atau pergeseran produk yang terjual perlu dicek karena sistem belum membedakan keduanya. Kas turun Rp7 juta walau untung positif karena pembelian fasilitas Rp12 juta, prive Rp8 juta, dan cicilan pokok Rp2 juta.</hasDiagnosisMessage>
-    <hasConfidenceNote>Indikasi dari data yang dicatat; bukan nasihat keuangan resmi.</hasConfidenceNote>
-    <derivedFrom rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_NetProfit"/>
-    <hasExplanation rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Explanation"/>
-    <hasAdvisory rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Advisory"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system-demo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <owl:imports rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Revenue">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Revenue"/>
-    <rdfs:label xml:lang="id">[DEMO] Revenue Sep 2026</rdfs:label>
-    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100000000</hasAmount>
-    <hasPeriodLabel>2026-09</hasPeriodLabel>
-    <hasSource>demo data</hasSource>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Demo_Sep_Marketing">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
-    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#MarketingOPEX"/>
-    <rdfs:label xml:lang="id">[DEMO] Marketing Sep 2026</rdfs:label>
-    <hasAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6500000.0</hasAmount>
-    <hasPeriodLabel>2026-09</hasPeriodLabel>
-    <hasSource>demo data</hasSource>
+    <rdf:type rdf:resource="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system#Explanation"/>
+    <rdfs:comment>Reasoning path: GrossMarginDecline + COGSGrowthExceedsRevenue -&gt; MarginPressure</rdfs:comment>
   </rdf:Description>
 </rdf:RDF>

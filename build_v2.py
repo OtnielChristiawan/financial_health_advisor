@@ -572,6 +572,15 @@ def some_class_restriction(prop_name, class_name):
     return r
 
 
+def exact_qualified_cardinality(prop_name, class_name, card):
+    r = BNode()
+    g.add((r, RDF.type, OWL.Restriction))
+    g.add((r, OWL.onProperty, NS[prop_name]))
+    g.add((r, OWL.qualifiedCardinality, Literal(card, datatype=XSD.nonNegativeInteger)))
+    g.add((r, OWL.onClass, NS[class_name]))
+    return r
+
+
 def set_equiv_intersection(class_name, member_nodes):
     c = NS[class_name]
     if len(member_nodes) == 1:
@@ -635,6 +644,12 @@ set_equiv_intersection("PersistentMarginPressure", [
     NS["MarginPressure"],
     some_class_restriction("comparedWith", "MarginPressure")
 ])
+
+# 4. Qualified Cardinality Restrictions (Q in SROIQ(D))
+# MonthlyFinancialState ⊑ (= 1 forPeriod.Period)
+g.add((NS["MonthlyFinancialState"], RDFS.subClassOf, exact_qualified_cardinality("forPeriod", "Period", 1)))
+# Business ⊑ (= 1 hasCurrentState.MonthlyFinancialState)
+g.add((NS["Business"], RDFS.subClassOf, exact_qualified_cardinality("hasCurrentState", "MonthlyFinancialState", 1)))
 
 # ------------------------------------------------------------------ SWRL rules
 BUILTINS = {"greaterThan", "lessThan", "greaterThanOrEqual", "lessThanOrEqual", "equal"}
