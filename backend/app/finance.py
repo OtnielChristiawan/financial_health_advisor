@@ -309,6 +309,13 @@ def _classify_expense(tx: FinanceTransaction, custom_map: dict[str, str]) -> str
         or bool(re.search(r"\bstore\b", cat_lower))
         or "atk" in cat_lower
         or "perlengkapan" in cat_lower
+        or "kebersihan" in cat_lower
+        or "tissue" in cat_lower
+        or "tisu" in cat_lower
+        or "sedotan" in cat_lower
+        or "kemasan" in cat_lower
+        or "packaging" in cat_lower
+        or "cup" in cat_lower
     ):
         return "operational"
 

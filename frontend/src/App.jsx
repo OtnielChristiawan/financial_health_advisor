@@ -4967,580 +4967,531 @@ function Settings({ data, setData, notify, onSignOut }) {
 
         />
 
-        <div className="settings-layout">
+        {/* Banner SAK EMKM: Cash ≠ laba ≠ modal (Full Display Banner) */}
+        <div style={{
+            background: "linear-gradient(135deg, #f5f9f4 0%, #edf4ec 100%)",
+            border: "1px solid #d8e5d6",
+            borderRadius: 14,
+            padding: "16px 22px",
+            marginBottom: 20,
+            display: "flex",
+            alignItems: "flex-start",
+            gap: 16,
+            boxShadow: "0 2px 8px rgba(34, 60, 39, 0.04)"
+        }}>
+            <div style={{
+                fontSize: 24,
+                lineHeight: 1,
+                padding: "8px 10px",
+                background: "white",
+                borderRadius: 10,
+                border: "1px solid #d4e3d2",
+                boxShadow: "0 1px 3px rgba(0,0,0,0.04)"
+            }}>💡</div>
+            <div style={{ flex: 1 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+                    <strong style={{ fontSize: 14.5, color: "#1e3724", fontWeight: 800 }}>Prinsip SAK EMKM: Cash ≠ Laba ≠ Modal</strong>
+                    <span style={{ fontSize: 11, background: "#dcf0da", color: "#2d6037", padding: "2px 10px", borderRadius: 20, fontWeight: 700 }}>Neraca Seimbang Mutlak (Aset = Liabilitas + Ekuitas)</span>
+                </div>
+                <p style={{ margin: 0, fontSize: 12.5, color: "#4f6553", lineHeight: 1.7 }}>
+                    Setoran modal menambah uang kas dan ekuitas, bukan pendapatan. Laba dihitung dari pendapatan dikurangi beban operasional (OPEX) dan HPP (COGS). Pembelian bahan baku masuk ke akun persediaan sebelum diakui sebagai beban HPP saat tutup buku fisik.
+                </p>
+            </div>
+        </div>
 
-            <div className="panel">
-
-                <h2 className="panel-title">Profil usaha</h2>
-
-                <form className="settings-form" onSubmit={submitProfile}>
-
-                    <label className="field field-wide"><span>Nama usaha</span><input name="businessName" defaultValue={data.profile.businessName} required /></label>
-
+        <div className="settings-layout" style={{ display: "flex", flexDirection: "column", gap: 22, width: "100%" }}>
+            {/* Panel 1: Profil Usaha */}
+            <div className="panel" style={{ width: "100%" }}>
+                <div style={{ marginBottom: 16 }}>
+                    <h2 className="panel-title" style={{ margin: 0 }}>Profil Usaha</h2>
+                    <p className="panel-caption" style={{ margin: "4px 0 0" }}>Identitas entitas bisnis untuk kop laporan keuangan dan analisis sistem pakar.</p>
+                </div>
+                <form className="settings-form" onSubmit={submitProfile} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+                    <label className="field"><span>Nama usaha</span><input name="businessName" defaultValue={data.profile.businessName} required /></label>
                     <label className="field"><span>Nama pemilik</span><input name="ownerName" defaultValue={data.profile.ownerName} required /></label>
-
                     <label className="field"><span>Jenis usaha</span><input name="businessType" defaultValue={data.profile.businessType} /></label>
-
-                    <button className="button button-primary settings-save">Simpan profil</button>
-
-                </form>
-
-                <h2 className="panel-title section-gap">Saldo awal</h2>
-
-                <form className="settings-form" onSubmit={submitOpening}>
-
-                    <label className="field field-wide"><span>Tanggal saldo awal</span><input type="date" name="date" defaultValue={data.opening.date} required /></label>
-
-                    {[
-
-                        ["cash", "Cash awal di tangan (Rp)"],
-
-                        ["bank", "Saldo rekening bank awal (Rp)"],
-
-                        ["inventory", "Persediaan bahan baku awal (Rp)"],
-
-                        ["fixedAssets", "Aset tetap awal (peralatan, mesin, dll) (Rp)"],
-
-                        ["liabilities", "Utang / pinjaman awal (Rp)"]
-
-                    ].map(([key, label]) => (
-
-                        <label className="field" key={key}>
-
-                            <span>{label}</span>
-
-                            <input
-
-                                name={key}
-
-                                type="number"
-
-                                min="0"
-
-                                step="1"
-
-                                defaultValue={data.opening[key] || 0}
-
-                                required
-
-                                onChange={(e) => setOpeningValues(v => ({ ...v, [key]: Number(e.target.value) || 0 }))}
-
-                            />
-
-                        </label>
-
-                    ))}
-
-                    <div className="field field-wide" style={{ background: "#f5f8f4", padding: "12px 14px", borderRadius: 8, border: "1px solid #e2e8e0", margin: "4px 0" }}>
-
-                        <span style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.5, fontWeight: 700 }}>Ekuitas / Modal Awal (Aset − Utang)</span>
-
-                        <strong style={{ fontSize: 18, color: "var(--green-dark)", marginTop: 4, display: "block" }}>{money(autoEquity)}</strong>
-
+                    <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "flex-end", marginTop: 4 }}>
+                        <button className="button button-primary settings-save">Simpan profil</button>
                     </div>
-
-                    <label className="field-checkbox field-wide">
-
-                        <input name="confirmed" type="checkbox" defaultChecked={data.opening.confirmed} />
-
-                        <span>Saya sudah memeriksa saldo awal ini (Pastikan Aset = Liabilitas + Ekuitas)</span>
-
-                    </label>
-
-                    <button className="button button-primary settings-save">Simpan saldo awal</button>
-
                 </form>
-
-                <h2 className="panel-title section-gap">Kategori Turunan Pengeluaran</h2>
-
-                <p className="panel-caption">Atur semua turunan biaya untuk COGS, OPEX, dan Non-Operasional. Setiap kategori terhubung langsung ke kalkulasi backend.</p>
-
-                <CategoryManager
-
-                    customCategories={data.customCategories}
-
-                    onAdd={(newCat) => {
-
-                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
-
-                        setData((old) => ({
-
-                            ...old,
-
-                            customCategories: [...currentList, newCat]
-
-                        }));
-
-                        notify(`Kategori "${newCat.name}" berhasil ditambahkan.`);
-
-                    }}
-
-                    onEdit={(oldName, updatedName) => {
-
-                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
-
-                        setData((old) => ({
-
-                            ...old,
-
-                            customCategories: currentList.map((c) =>
-
-                                c.name === oldName ? { ...c, name: updatedName } : c
-
-                            ),
-
-                            transactions: old.transactions.map((tx) =>
-
-                                tx.category === oldName ? { ...tx, category: updatedName } : tx
-
-                            )
-
-                        }));
-
-                        notify(`Kategori "${oldName}" diubah menjadi "${updatedName}".`);
-
-                    }}
-
-                    onDelete={(catName) => {
-
-                        if (!window.confirm(`Hapus kategori turunan "${catName}"?`)) return;
-
-                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
-
-                        setData((old) => ({
-
-                            ...old,
-
-                            customCategories: currentList.filter((c) => c.name !== catName)
-
-                        }));
-
-                        notify(`Kategori "${catName}" dihapus.`);
-
-                    }}
-
-                />
-
             </div>
 
-            <aside className="report-card-side">
+            {/* Panel 2: Saldo Awal */}
+            <div className="panel" style={{ width: "100%" }}>
+                <div style={{ marginBottom: 16 }}>
+                    <h2 className="panel-title" style={{ margin: 0 }}>Saldo Awal Neraca</h2>
+                    <p className="panel-caption" style={{ margin: "4px 0 0" }}>Titik awal pembukuan neraca SAK EMKM dan penentuan modal ekuitas awal usahamu.</p>
+                </div>
+                <form className="settings-form" onSubmit={submitOpening} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16 }}>
+                    <label className="field" style={{ gridColumn: "1 / -1" }}>
+                        <span>Tanggal saldo awal</span>
+                        <input type="date" name="date" defaultValue={data.opening.date} required style={{ maxWidth: 280 }} />
+                    </label>
 
-                <div className="report-card">
+                    {[
+                        ["cash", "Cash awal di tangan (Rp)"],
+                        ["bank", "Saldo rekening bank awal (Rp)"],
+                        ["inventory", "Persediaan bahan baku awal (Rp)"],
+                        ["fixedAssets", "Aset tetap awal (peralatan, mesin, dll) (Rp)"],
+                        ["liabilities", "Utang / pinjaman awal (Rp)"]
+                    ].map(([key, label]) => (
+                        <label className="field" key={key}>
+                            <span>{label}</span>
+                            <input
+                                name={key}
+                                type="number"
+                                min="0"
+                                step="1"
+                                defaultValue={data.opening[key] || 0}
+                                required
+                                onChange={(e) => setOpeningValues(v => ({ ...v, [key]: Number(e.target.value) || 0 }))}
+                            />
+                        </label>
+                    ))}
 
-                    <h2 className="panel-title">Cash ≠ laba ≠ modal</h2>
+                    <div className="field field-wide" style={{ background: "#f5f8f4", padding: "14px 18px", borderRadius: 10, border: "1px solid #e0e7de", margin: "4px 0", gridColumn: "1 / -1" }}>
+                        <span style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.5, fontWeight: 700 }}>Ekuitas / Modal Awal (Aset − Utang)</span>
+                        <strong style={{ fontSize: 20, color: "var(--green-dark)", marginTop: 4, display: "block" }}>{money(autoEquity)}</strong>
+                    </div>
 
-                    <p className="panel-caption" style={{ lineHeight: 1.8 }}>
+                    <label className="field-checkbox field-wide" style={{ gridColumn: "1 / -1" }}>
+                        <input name="confirmed" type="checkbox" defaultChecked={data.opening.confirmed} />
+                        <span>Saya sudah memeriksa saldo awal ini (Pastikan Aset = Liabilitas + Ekuitas)</span>
+                    </label>
 
-                        Setoran modal menambah uang dan ekuitas, bukan pendapatan. Laba dihitung dari pendapatan dikurangi biaya serta penyusutan. Pembelian bahan baku masuk ke persediaan sebelum diakui sebagai HPP saat tutup buku.
+                    <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "flex-end", marginTop: 4 }}>
+                        <button className="button button-primary settings-save">Simpan saldo awal</button>
+                    </div>
+                </form>
+            </div>
 
+            {/* Panel 3: Kategori Pengeluaran & Rekomendasi OPEX */}
+            <div className="panel" style={{ width: "100%" }}>
+                <div style={{ marginBottom: 16 }}>
+                    <h2 className="panel-title" style={{ margin: 0 }}>Kategori Pengeluaran & Rekomendasi OPEX</h2>
+                    <p className="panel-caption" style={{ margin: "4px 0 0" }}>
+                        Atur turunan biaya untuk COGS, OPEX, dan Non-Operasional. Sistem dan mesin inferensi (Pellet Reasoner) otomatis memetakan biaya ke formula laba rugi dan penalaran kesehatan finansial.
                     </p>
-
                 </div>
 
-                <div className="settings-note">
-
-                    <strong>Prinsip SAK EMKM.</strong><br />
-
-                    Neraca seimbang adalah syarat mutlak laporan keuangan yang valid.
-
-                </div>
-
-            </aside>
-
+                <CategoryManager
+                    customCategories={data.customCategories}
+                    onAdd={(newCat) => {
+                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
+                        setData((old) => ({
+                            ...old,
+                            customCategories: [...currentList, newCat]
+                        }));
+                        notify(`Kategori "${newCat.name}" berhasil ditambahkan.`);
+                    }}
+                    onEdit={(oldName, updatedName) => {
+                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
+                        setData((old) => ({
+                            ...old,
+                            customCategories: currentList.map((c) =>
+                                c.name === oldName ? { ...c, name: updatedName } : c
+                            ),
+                            transactions: old.transactions.map((tx) =>
+                                tx.category === oldName ? { ...tx, category: updatedName } : tx
+                            )
+                        }));
+                        notify(`Kategori "${oldName}" diubah menjadi "${updatedName}".`);
+                    }}
+                    onDelete={(catName) => {
+                        if (!window.confirm(`Hapus kategori turunan "${catName}"?`)) return;
+                        const currentList = data.customCategories || DEFAULT_EXPENSE_CATEGORIES;
+                        setData((old) => ({
+                            ...old,
+                            customCategories: currentList.filter((c) => c.name !== catName)
+                        }));
+                        notify(`Kategori "${catName}" dihapus.`);
+                    }}
+                />
+            </div>
         </div>
 
     </>;
 
 }
 
+const RECOMMENDED_EXPENSE_PRESETS = [
+    { name: "Gas Elpiji (LPG)", parent: "opex", subcategory: "Utilitas & Tempat", icon: "🔥", desc: "Bahan bakar dapur & bar (OPEX - Utilitas)" },
+    { name: "Listrik PLN", parent: "opex", subcategory: "Utilitas & Tempat", icon: "⚡", desc: "Listrik operasional toko & mesin (OPEX - Utilitas)" },
+    { name: "Air Bersih & PDAM", parent: "opex", subcategory: "Utilitas & Tempat", icon: "💧", desc: "Air sanitasi & operasional (OPEX - Utilitas)" },
+    { name: "Internet / Wi-Fi Kafe", parent: "opex", subcategory: "Utilitas & Tempat", icon: "📶", desc: "Koneksi POS kasir & pengunjung (OPEX - Utilitas)" },
+    { name: "Sewa Tempat / Gerai", parent: "opex", subcategory: "Utilitas & Tempat", icon: "🏠", desc: "Sewa ruko atau booth usaha (OPEX - Utilitas)" },
+    { name: "Gaji Barista & Crew", parent: "opex", subcategory: "Payroll", icon: "👥", desc: "Gaji pokok & upah staf operasional (OPEX - HR)" },
+    { name: "Uang Makan & Lembur Staff", parent: "opex", subcategory: "Payroll", icon: "🍱", desc: "Tunjangan makan & lembur crew (OPEX - HR)" },
+    { name: "Cup, Sedotan & Kemasan", parent: "opex", subcategory: "Operasional Toko", icon: "🥤", desc: "Perlengkapan takeaway harian (OPEX - Operasional)" },
+    { name: "Tissue & Kebersihan Toko", parent: "opex", subcategory: "Operasional Toko", icon: "🧻", desc: "Sabun cuci, tissue meja & plastik sampah" },
+    { name: "Iklan Sosmed & Promosi", parent: "opex", subcategory: "Pemasaran", icon: "📢", desc: "Meta/TikTok Ads, promo ojol, banner" },
+    { name: "Servis Mesin Kopi & Alat", parent: "opex", subcategory: "Pemeliharaan", icon: "🔧", desc: "Servis berkala espresso, grinder, chiller" },
+    { name: "Biji Kopi (Coffee Beans)", parent: "cogs", subcategory: "Bahan Baku Utama", icon: "☕", desc: "Bahan baku minuman utama (COGS / HPP)" },
+    { name: "Susu Segar (Fresh Milk)", parent: "cogs", subcategory: "Bahan Baku Utama", icon: "🥛", desc: "Bahan baku minuman utama (COGS / HPP)" },
+    { name: "Biaya Admin Bank & QRIS", parent: "non_ops", subcategory: "Non-Operasional", icon: "💳", desc: "MDR QRIS, fee transfer & admin bank" },
+];
+
 const DEFAULT_EXPENSE_CATEGORIES = [
-
     { id: "def-0", name: "Pembelian Bahan Baku", parent: "cogs", kind: "expense" },
-
     { id: "def-1", name: "COGS / HPP", parent: "cogs", kind: "expense" },
-
     { id: "def-2", name: "Beban Pegawai (HR/Payroll)", parent: "opex", kind: "expense" },
-
     { id: "def-3", name: "Beban Utilitas & Tempat", parent: "opex", kind: "expense" },
-
     { id: "def-4", name: "Beban Operasional & Umum", parent: "opex", kind: "expense" },
-
     { id: "def-5", name: "Beban Pemasaran (Marketing/Selling)", parent: "opex", kind: "expense" },
-
     { id: "def-6", name: "Beban Pemeliharaan", parent: "opex", kind: "expense" },
-
     { id: "def-7", name: "Beban non-operasional", parent: "non_ops", kind: "expense" },
-
 ];
 
 function CategoryManager({ customCategories, onAdd, onEdit, onDelete }) {
-
-    const [parent, setParent] = useState("cogs");
-
+    const [parent, setParent] = useState("opex");
     const [name, setName] = useState("");
-
     const [editingItem, setEditingItem] = useState(null);
-
     const [editingName, setEditingName] = useState("");
 
     const activeList = customCategories || DEFAULT_EXPENSE_CATEGORIES;
 
     const parentGroups = [
-
-        { id: "cogs", label: "📦 COGS / HPP", fullName: "Harga Pokok Penjualan", desc: "Biaya langsung pembuatan produk (bahan baku bar, kitchen, kemasan)" },
-
-        { id: "opex", label: "🏢 OPEX", fullName: "Beban Operasional Usaha", desc: "Biaya operasional berjalan (listrik, gaji, iklan, supplies, servis)" },
-
-        { id: "non_ops", label: "⚡ Non-Operasional", fullName: "Beban Non-Operasional", desc: "Biaya administrasi bank, denda, kerugian non-pokok" },
-
+        { id: "opex", label: "🏢 OPEX", fullName: "Beban Operasional Usaha", desc: "Biaya operasional berjalan: Gas LPG, listrik, gaji barista, sewa, iklan, servis, tissue" },
+        { id: "cogs", label: "📦 COGS / HPP", fullName: "Harga Pokok Penjualan", desc: "Biaya langsung pembuatan produk (biji kopi, susu fresh milk, sirup, bahan makanan)" },
+        { id: "non_ops", label: "⚡ Non-Operasional", fullName: "Beban Non-Operasional", desc: "Biaya administrasi bank, fee QRIS, denda, kerugian non-pokok" },
     ];
 
     function handleAdd(e) {
-
         e.preventDefault();
-
         const trimmed = name.trim();
-
         if (!trimmed) return;
-
         if (activeList.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) {
-
             alert("Kategori dengan nama tersebut sudah ada!");
-
             return;
-
         }
-
         onAdd({ id: id(), name: trimmed, kind: "expense", parent });
-
         setName("");
+    }
 
+    function handleQuickAdd(preset) {
+        if (activeList.some((c) => c.name.toLowerCase() === preset.name.toLowerCase())) {
+            alert(`Kategori "${preset.name}" sudah ada di daftar usahamu!`);
+            return;
+        }
+        onAdd({ id: id(), name: preset.name, kind: "expense", parent: preset.parent });
+    }
+
+    function getOpexSubTag(catName) {
+        const lower = catName.toLowerCase();
+        if (lower.includes("gas") || lower.includes("lpg") || lower.includes("elpiji") || lower.includes("listrik") || lower.includes("pln") || lower.includes("air") || lower.includes("pdam") || lower.includes("wifi") || lower.includes("internet") || lower.includes("sewa") || lower.includes("utilitas")) {
+            return { label: "⚡ Utilitas & Tempat", color: "#1d4ed8", bg: "#eff6ff" };
+        }
+        if (lower.includes("gaji") || lower.includes("pegawai") || lower.includes("barista") || lower.includes("staff") || lower.includes("lembur") || lower.includes("makan") || lower.includes("payroll") || lower.includes("upah")) {
+            return { label: "👥 HR / Payroll", color: "#047857", bg: "#ecfdf5" };
+        }
+        if (lower.includes("servis") || lower.includes("pemeliharaan") || lower.includes("perbaikan") || lower.includes("mesin") || lower.includes("chiller") || lower.includes("repair")) {
+            return { label: "🔧 Pemeliharaan", color: "#b45309", bg: "#fffbeb" };
+        }
+        if (lower.includes("iklan") || lower.includes("pemasaran") || lower.includes("marketing") || lower.includes("promo") || lower.includes("ads") || lower.includes("endorse")) {
+            return { label: "📢 Pemasaran", color: "#6d28d9", bg: "#f5f3ff" };
+        }
+        if (lower.includes("tissue") || lower.includes("tisu") || lower.includes("cup") || lower.includes("sedotan") || lower.includes("kemasan") || lower.includes("kebersihan") || lower.includes("operasional") || lower.includes("atk") || lower.includes("struk")) {
+            return { label: "🧹 Operasional Toko", color: "#0e7490", bg: "#ecfeff" };
+        }
+        return { label: "🏢 Beban Umum", color: "#475569", bg: "#f1f5f9" };
     }
 
     function startEdit(cat) {
-
         setEditingItem(cat.name);
-
         setEditingName(cat.name);
-
     }
 
     function saveEdit(oldName) {
-
         const trimmed = editingName.trim();
-
         if (!trimmed) {
-
             setEditingItem(null);
-
             return;
-
         }
-
         if (trimmed.toLowerCase() !== oldName.toLowerCase() && activeList.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) {
-
             alert("Nama kategori sudah digunakan!");
-
             return;
-
         }
-
         onEdit(oldName, trimmed);
-
         setEditingItem(null);
-
     }
 
-    return <div className="custom-categories-box" style={{ marginTop: 14 }}>
-
-        <form onSubmit={handleAdd} style={{ display: "grid", gridTemplateColumns: "1.2fr 1.6fr auto", gap: 12, alignItems: "flex-end", marginBottom: 22, background: "#f8faf7", padding: "14px 16px", borderRadius: 12, border: "1.5px dashed #dbe5d8" }}>
-
-            <label className="field" style={{ margin: 0 }}>
-
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#36463a" }}>1. Pilih Pilar Utama</span>
-
-                <select
-
-                    className="period-select"
-
-                    style={{ width: "100%", padding: "9px 34px 9px 12px" }}
-
-                    value={parent}
-
-                    onChange={(e) => setParent(e.target.value)}
-
-                >
-
-                    {parentGroups.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
-
-                </select>
-
-            </label>
-
-            <label className="field" style={{ margin: 0 }}>
-
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#36463a" }}>2. Nama Kategori Turunan</span>
-
-                <input
-
-                    className="input-control"
-
-                    style={{ width: "100%", padding: "8px 12px", minHeight: 38 }}
-
-                    value={name}
-
-                    onChange={(e) => setName(e.target.value)}
-
-                    placeholder="Contoh: Gas Elpiji, Daging Ayam, R&D..."
-
-                    required
-
-                />
-
-            </label>
-
-            <button className="button button-primary" type="submit" style={{ height: 38, padding: "0 18px", whiteSpace: "nowrap" }}>
-
-                ＋ Tambah
-
-            </button>
-
-        </form>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-
-            {parentGroups.map((group) => {
-
-                const items = activeList.filter((c) => c.parent === group.id);
-
-                return (
-
-                    <div key={group.id} style={{ background: "#ffffff", border: "1.5px solid #e3eae0", borderRadius: 12, padding: "16px 18px", boxShadow: "0 2px 5px rgba(0,0,0,0.02)" }}>
-
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, paddingBottom: 10, borderBottom: "1px solid #edf2eb" }}>
-
-                            <div>
-
-                                <strong style={{ fontSize: 14, color: "#1c2e22" }}>{group.label}</strong>
-
-                                <span style={{ color: "#778579", fontSize: 12, marginLeft: 8 }}>({group.fullName})</span>
-
-                            </div>
-
-                            <span style={{ fontSize: 11.5, color: "#477051", background: "#edf5ed", padding: "3px 8px", borderRadius: 20, fontWeight: 600 }}>
-
-                                {items.length} turunan aktif
-
-                            </span>
-
-                        </div>
-
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-
-                            {items.length === 0 ? (
-
-                                <span style={{ color: "#95a397", fontSize: "12.5px", fontStyle: "italic", padding: "4px 0" }}>
-
-                                    Belum ada kategori turunan di pilar ini.
-
-                                </span>
-
-                            ) : (
-
-                                items.map((cat) => (
-
-                                    <div
-
-                                        key={cat.id || cat.name}
-
-                                        style={{
-
-                                            display: "inline-flex",
-
-                                            alignItems: "center",
-
-                                            gap: 8,
-
-                                            padding: "6px 12px",
-
-                                            background: "#fbfdfa",
-
-                                            border: "1.5px solid #d4ded2",
-
-                                            borderRadius: 9,
-
-                                            fontSize: "13px",
-
-                                            boxShadow: "0 1px 3px rgba(0,0,0,0.03)"
-
-                                        }}
-
-                                    >
-
-                                        {editingItem === cat.name ? (
-
-                                            <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-
-                                                <input
-
-                                                    className="input-control"
-
-                                                    style={{ padding: "3px 8px", fontSize: 12, minHeight: 28, width: 140 }}
-
-                                                    value={editingName}
-
-                                                    autoFocus
-
-                                                    onChange={(e) => setEditingName(e.target.value)}
-
-                                                    onKeyDown={(e) => {
-
-                                                        if (e.key === "Enter") saveEdit(cat.name);
-
-                                                        if (e.key === "Escape") setEditingItem(null);
-
-                                                    }}
-
-                                                />
-
-                                                <button
-
-                                                    type="button"
-
-                                                    onClick={() => saveEdit(cat.name)}
-
-                                                    style={{ border: "none", background: "#2e7654", color: "#fff", borderRadius: 4, padding: "3px 8px", fontSize: 11, cursor: "pointer", fontWeight: 700 }}
-
-                                                >
-
-                                                    Simpan
-
-                                                </button>
-
-                                                <button
-
-                                                    type="button"
-
-                                                    onClick={() => setEditingItem(null)}
-
-                                                    style={{ border: "none", background: "#e0e6de", color: "#475449", borderRadius: 4, padding: "3px 6px", fontSize: 11, cursor: "pointer" }}
-
-                                                >
-
-                                                    Batal
-
-                                                </button>
-
-                                            </div>
-
-                                        ) : (
-
-                                            <>
-
-                                                <span style={{ fontWeight: 600, color: "#192c1f" }}>{cat.name}</span>
-
-                                                <div style={{ display: "inline-flex", alignItems: "center", gap: 4, marginLeft: 2 }}>
-
-                                                    <button
-
-                                                        type="button"
-
-                                                        onClick={() => startEdit(cat)}
-
-                                                        style={{ border: "none", background: "none", color: "#457655", cursor: "pointer", fontSize: 12, padding: "2px" }}
-
-                                                        title="Ubah nama turunan ini"
-
-                                                    >
-
-                                                        ✏️
-
-                                                    </button>
-
-                                                    <button
-
-                                                        type="button"
-
-                                                        onClick={() => onDelete(cat.name)}
-
-                                                        style={{ border: "none", background: "none", color: "#bc4f47", cursor: "pointer", fontWeight: "bold", fontSize: 15, padding: "0 2px" }}
-
-                                                        title="Hapus turunan ini"
-
-                                                    >
-
-                                                        ×
-
-                                                    </button>
-
-                                                </div>
-
-                                            </>
-
-                                        )}
-
-                                    </div>
-
-                                ))
-
-                            )}
-
-                        </div>
-
+    return <div className="custom-categories-box" style={{ marginTop: 8 }}>
+        {/* Panduan & Rekomendasi Sub-Kategori OPEX F&B */}
+        <div style={{ background: "#f8faf7", border: "1px solid #dce6da", borderRadius: 12, padding: "18px 20px", marginBottom: 20 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
+                <span style={{ fontSize: 22 }}>💡</span>
+                <div>
+                    <strong style={{ fontSize: 14, color: "#1c2e22" }}>Panduan & Rekomendasi Pemetaan Beban Usaha (F&B)</strong>
+                    <p style={{ margin: "2px 0 0", fontSize: 12, color: "#667768" }}>
+                        Bingung gas atau listrik masuk ke sub-kategori mana? Berikut panduan akuntansi SAK EMKM untuk operasional gerai:
+                    </p>
+                </div>
+            </div>
+
+            {/* 4 Cards Grid Penjelasan OPEX Subcategories */}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 10, marginBottom: 16 }}>
+                <div style={{ background: "white", border: "1px solid #e1e9df", borderRadius: 10, padding: "12px 14px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                        <span style={{ fontSize: 16 }}>⚡</span>
+                        <strong style={{ fontSize: 12.5, color: "#223827" }}>Beban Utilitas & Tempat</strong>
                     </div>
+                    <p style={{ margin: 0, fontSize: 11.5, color: "#5d6d5f", lineHeight: 1.5 }}>
+                        <strong>Gas Elpiji (LPG)</strong>, <strong>Listrik PLN</strong>, <strong>Air PDAM/Galon</strong>, <strong>WiFi Kafe</strong>, <strong>Sewa Tempat</strong>.
+                    </p>
+                    <span style={{ display: "inline-block", marginTop: 6, fontSize: 10.5, color: "#1d4ed8", background: "#eff6ff", padding: "2px 6px", borderRadius: 4, fontWeight: 600 }}>
+                        Sub-Pilar OPEX
+                    </span>
+                </div>
 
-                );
+                <div style={{ background: "white", border: "1px solid #e1e9df", borderRadius: 10, padding: "12px 14px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                        <span style={{ fontSize: 16 }}>👥</span>
+                        <strong style={{ fontSize: 12.5, color: "#223827" }}>Beban Pegawai (Payroll)</strong>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 11.5, color: "#5d6d5f", lineHeight: 1.5 }}>
+                        <strong>Gaji Barista</strong>, <strong>Gaji Cook/Kitchen</strong>, <strong>Upah Lembur</strong>, <strong>Uang Makan Staff</strong>.
+                    </p>
+                    <span style={{ display: "inline-block", marginTop: 6, fontSize: 10.5, color: "#047857", background: "#ecfdf5", padding: "2px 6px", borderRadius: 4, fontWeight: 600 }}>
+                        Sub-Pilar OPEX
+                    </span>
+                </div>
 
-            })}
+                <div style={{ background: "white", border: "1px solid #e1e9df", borderRadius: 10, padding: "12px 14px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                        <span style={{ fontSize: 16 }}>🧹</span>
+                        <strong style={{ fontSize: 12.5, color: "#223827" }}>Beban Operasional Toko</strong>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 11.5, color: "#5d6d5f", lineHeight: 1.5 }}>
+                        <strong>Cup Takeaway & Sedotan</strong>, <strong>Tissue Meja</strong>, <strong>Sabun Cuci / Kebersihan</strong>, <strong>Kertas Struk</strong>.
+                    </p>
+                    <span style={{ display: "inline-block", marginTop: 6, fontSize: 10.5, color: "#0e7490", background: "#ecfeff", padding: "2px 6px", borderRadius: 4, fontWeight: 600 }}>
+                        Sub-Pilar OPEX
+                    </span>
+                </div>
 
+                <div style={{ background: "white", border: "1px solid #e1e9df", borderRadius: 10, padding: "12px 14px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                        <span style={{ fontSize: 16 }}>📢</span>
+                        <strong style={{ fontSize: 12.5, color: "#223827" }}>Pemasaran & Servis</strong>
+                    </div>
+                    <p style={{ margin: 0, fontSize: 11.5, color: "#5d6d5f", lineHeight: 1.5 }}>
+                        <strong>Iklan Sosmed & Ads</strong>, <strong>Promo Ojol</strong>, <strong>Servis Mesin Espresso</strong>, <strong>Perbaikan Chiller</strong>.
+                    </p>
+                    <span style={{ display: "inline-block", marginTop: 6, fontSize: 10.5, color: "#6d28d9", background: "#f5f3ff", padding: "2px 6px", borderRadius: 4, fontWeight: 600 }}>
+                        Sub-Pilar OPEX
+                    </span>
+                </div>
+            </div>
+
+            {/* 1-Click Quick Add Recommendation Chips */}
+            <div>
+                <span style={{ fontSize: 11.5, fontWeight: 700, color: "#36463a", display: "block", marginBottom: 8 }}>
+                    ⚡ 1-Klik Tambah Rekomendasi (Klik badge di bawah untuk langsung menambahkan ke usahamu):
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                    {RECOMMENDED_EXPENSE_PRESETS.map((preset) => {
+                        const isAdded = activeList.some((c) => c.name.toLowerCase() === preset.name.toLowerCase());
+                        return (
+                            <button
+                                key={preset.name}
+                                type="button"
+                                onClick={() => handleQuickAdd(preset)}
+                                style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 6,
+                                    padding: "6px 12px",
+                                    background: isAdded ? "#e8efe6" : "white",
+                                    border: isAdded ? "1px solid #c2d4be" : "1px solid #c8d8c5",
+                                    color: isAdded ? "#4f6551" : "#1c3822",
+                                    borderRadius: 20,
+                                    fontSize: 12,
+                                    cursor: isAdded ? "default" : "pointer",
+                                    boxShadow: isAdded ? "none" : "0 1px 3px rgba(0,0,0,0.03)",
+                                    fontWeight: isAdded ? 500 : 600,
+                                    transition: "all 0.15s ease"
+                                }}
+                                title={isAdded ? "Sudah ada di daftar aktif usahamu" : `Klik untuk menambahkan "${preset.name}" (${preset.desc})`}
+                            >
+                                <span>{preset.icon}</span>
+                                <span>{preset.name}</span>
+                                <span style={{ fontSize: 10, background: isAdded ? "#d3e2d0" : "#eff6ee", color: "#3a6040", padding: "1px 6px", borderRadius: 10 }}>
+                                    {isAdded ? "✓ Aktif" : `+ ${preset.subcategory}`}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
         </div>
 
-    </div>;
+        {/* Form Buat Kategori Kustom Sendiri */}
+        <div style={{ background: "#ffffff", border: "1.5px dashed #cfded0", borderRadius: 12, padding: "16px 20px", marginBottom: 20 }}>
+            <strong style={{ fontSize: 13, color: "#223b27", display: "block", marginBottom: 10 }}>
+                ✍️ Atau Buat Kategori Kustom Sendiri:
+            </strong>
+            <form onSubmit={handleAdd} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr)) auto", gap: 12, alignItems: "flex-end" }}>
+                <label className="field" style={{ margin: 0 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#36463a" }}>1. Pilih Pilar Utama</span>
+                    <select
+                        className="period-select"
+                        style={{ width: "100%", padding: "9px 34px 9px 12px", minHeight: 38 }}
+                        value={parent}
+                        onChange={(e) => setParent(e.target.value)}
+                    >
+                        {parentGroups.map((group) => <option key={group.id} value={group.id}>{group.label}</option>)}
+                    </select>
+                </label>
+                <label className="field" style={{ margin: 0 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#36463a" }}>2. Nama Kategori Kustom</span>
+                    <input
+                        className="input-control"
+                        style={{ width: "100%", padding: "8px 12px", minHeight: 38 }}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Ketik nama kategori... misal: Gas Elpiji 12kg, Es Batu Kristal, dll"
+                        required
+                    />
+                </label>
+                <button className="button button-primary" type="submit" style={{ height: 38, padding: "0 22px", whiteSpace: "nowrap" }}>
+                    ＋ Tambah Kategori
+                </button>
+            </form>
+        </div>
 
+        {/* Daftar Kategori Aktif per Pilar */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {parentGroups.map((group) => {
+                const items = activeList.filter((c) => c.parent === group.id);
+                return (
+                    <div key={group.id} style={{ background: "#ffffff", border: "1.5px solid #e3eae0", borderRadius: 12, padding: "16px 18px", boxShadow: "0 2px 5px rgba(0,0,0,0.02)" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, paddingBottom: 10, borderBottom: "1px solid #edf2eb" }}>
+                            <div>
+                                <strong style={{ fontSize: 14, color: "#1c2e22" }}>{group.label}</strong>
+                                <span style={{ color: "#778579", fontSize: 12, marginLeft: 8 }}>({group.fullName})</span>
+                            </div>
+                            <span style={{ fontSize: 11.5, color: "#477051", background: "#edf5ed", padding: "3px 8px", borderRadius: 20, fontWeight: 600 }}>
+                                {items.length} kategori aktif
+                            </span>
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                            {items.length === 0 ? (
+                                <span style={{ color: "#95a397", fontSize: "12.5px", fontStyle: "italic", padding: "4px 0" }}>
+                                    Belum ada kategori turunan di pilar ini.
+                                </span>
+                            ) : (
+                                items.map((cat) => {
+                                    const subTag = group.id === "opex" ? getOpexSubTag(cat.name) : null;
+                                    return (
+                                        <div
+                                            key={cat.id || cat.name}
+                                            style={{
+                                                display: "inline-flex",
+                                                alignItems: "center",
+                                                gap: 8,
+                                                padding: "6px 12px",
+                                                background: "#fbfdfa",
+                                                border: "1.5px solid #d4ded2",
+                                                borderRadius: 9,
+                                                fontSize: "13px",
+                                                boxShadow: "0 1px 3px rgba(0,0,0,0.03)"
+                                            }}
+                                        >
+                                            {editingItem === cat.name ? (
+                                                <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                                                    <input
+                                                        className="input-control"
+                                                        style={{ padding: "3px 8px", fontSize: 12, minHeight: 28, width: 140 }}
+                                                        value={editingName}
+                                                        autoFocus
+                                                        onChange={(e) => setEditingName(e.target.value)}
+                                                        onKeyDown={(e) => {
+                                                            if (e.key === "Enter") saveEdit(cat.name);
+                                                            if (e.key === "Escape") setEditingItem(null);
+                                                        }}
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => saveEdit(cat.name)}
+                                                        style={{ border: "none", background: "#2e7654", color: "#fff", borderRadius: 4, padding: "3px 8px", fontSize: 11, cursor: "pointer", fontWeight: 700 }}
+                                                    >
+                                                        Simpan
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setEditingItem(null)}
+                                                        style={{ border: "none", background: "#e0e6de", color: "#475449", borderRadius: 4, padding: "3px 6px", fontSize: 11, cursor: "pointer" }}
+                                                    >
+                                                        Batal
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <span style={{ fontWeight: 600, color: "#192c1f" }}>{cat.name}</span>
+                                                    {subTag && (
+                                                        <span style={{ fontSize: 10, background: subTag.bg, color: subTag.color, padding: "1px 6px", borderRadius: 4, fontWeight: 600 }}>
+                                                            {subTag.label}
+                                                        </span>
+                                                    )}
+                                                    <div style={{ display: "inline-flex", alignItems: "center", gap: 4, marginLeft: 2 }}>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => startEdit(cat)}
+                                                            style={{ border: "none", background: "none", color: "#457655", cursor: "pointer", fontSize: 12, padding: "2px" }}
+                                                            title="Ubah nama turunan ini"
+                                                        >
+                                                            ✏️
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => onDelete(cat.name)}
+                                                            style={{ border: "none", background: "none", color: "#bc4f47", cursor: "pointer", fontWeight: "bold", fontSize: 15, padding: "0 2px" }}
+                                                            title="Hapus turunan ini"
+                                                        >
+                                                            ×
+                                                        </button>
+                                                    </div>
+                                                </>
+                                            )}
+                                        </div>
+                                    );
+                                })
+                            )}
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    </div>;
 }
 
 function TransactionModal({ initial, initialAsset, initialKind, customCategories = [], existingNotes = [], closings = [], onClose, onSave }) {
-
     const [kind, setKind] = useState(initial?.kind || initialKind || "revenue");
 
     const groupedExpenseCategories = useMemo(() => {
-
         const extraCogs = customCategories.filter((c) => c.parent === "cogs").map((c) => c.name);
-
-        const cogsItems = extraCogs.length > 0 ? extraCogs : ["Pembelian Bahan Baku", "COGS / HPP"];
+        const baseCogs = ["Pembelian Bahan Baku", "COGS / HPP"];
+        const cogsItems = [...new Set([...baseCogs, ...extraCogs])];
 
         const extraOpex = customCategories.filter((c) => c.parent === "opex" || (!["cogs", "non_ops"].includes(c.parent) && (c.kind || "expense") === "expense")).map((c) => c.name);
-
         const baseOpex = [
-
             "Beban Pegawai (HR/Payroll)",
-
             "Beban Utilitas & Tempat",
-
             "Beban Operasional & Umum",
-
             "Beban Pemasaran (Marketing/Selling)",
-
             "Beban Pemeliharaan",
-
         ];
-
-        const opexItems = extraOpex.length > 0 ? extraOpex : baseOpex;
+        const opexItems = [...new Set([...baseOpex, ...extraOpex])];
 
         const extraNonOps = customCategories.filter((c) => c.parent === "non_ops").map((c) => c.name);
-
-        const nonOpsItems = extraNonOps.length > 0 ? extraNonOps : ["Beban non-operasional"];
+        const baseNonOps = ["Beban non-operasional"];
+        const nonOpsItems = [...new Set([...baseNonOps, ...extraNonOps])];
 
         return [
-
-            { label: "📦 Pembelian Bahan Baku (COGS / HPP)", items: [...new Set(cogsItems)] },
-
-            { label: "🏢 Beban Operasional (OPEX)", items: [...new Set(opexItems)] },
-
-            { label: "⚡ Beban Non-Operasional", items: [...new Set(nonOpsItems)] },
-
+            { label: "📦 Pembelian Bahan Baku (COGS / HPP)", items: cogsItems },
+            { label: "🏢 Beban Operasional (OPEX)", items: opexItems },
+            { label: "⚡ Beban Non-Operasional", items: nonOpsItems },
         ];
-
     }, [customCategories]);
 
     const flatCategories = useMemo(() => {

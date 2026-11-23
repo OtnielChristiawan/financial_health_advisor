@@ -449,7 +449,7 @@ h1 { margin: 8px 0 6px; font: 800 30px Manrope,sans-serif; letter-spacing: -.9px
 .asset-value { font: 800 16px Manrope,sans-serif; }
 .asset-card p { margin: 8px 0 0; color: #879188; font-size: 9px; line-height: 1.6; }
 .asset-meta { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 11px; border-top: 1px solid #eff2ee; color: #7f8b80; font-size: 9px; }
-.settings-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(250px,.8fr); gap: 14px; }
+.settings-layout { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 100%; }
 .settings-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
 .field { min-width: 0; display: grid; gap: 6px; color: #59665c; font-size: 10px; font-weight: 600; }
 .field > span small { margin-left: 4px; color: #9aa29a; font-weight: 400; }
