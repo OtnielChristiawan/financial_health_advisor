@@ -4747,6 +4747,46 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
                     </div>
 
+                    {finding.comparisons?.length > 0 && (
+                        <div className="comparison-grid">
+                            {finding.comparisons.map((comp) => {
+                                const maxVal = Math.max(...comp.bars.map((b) => Number(b.value) || 0), 0);
+                                return (
+                                    <div className="comparison-card" key={comp.title}>
+                                        <div className="comparison-head">
+                                            <span className="comparison-title">{comp.title}</span>
+                                            {comp.delta && comp.delta !== "—" && (
+                                                <span className={`comparison-delta ${comp.delta_tone || "neutral"}`}>
+                                                    {comp.delta}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className="comparison-bars">
+                                            {comp.bars.map((bar) => {
+                                                const numericVal = Number(bar.value) || 0;
+                                                const widthPct = maxVal > 0
+                                                    ? (numericVal > 0 ? Math.max(6, Math.round((numericVal / maxVal) * 100)) : 2)
+                                                    : 4;
+                                                return (
+                                                    <div className="comparison-bar-row" key={bar.label}>
+                                                        <span className="comparison-bar-label">{bar.label}</span>
+                                                        <div className="comparison-bar-track">
+                                                            <div
+                                                                className={`comparison-bar-fill ${bar.tone || "prev"}`}
+                                                                style={{ width: `${widthPct}%` }}
+                                                            />
+                                                        </div>
+                                                        <strong className="comparison-bar-val">{bar.display}</strong>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+
                     <div className="reasoning-chain">
 
                         {finding.chain.map((step, index) => (

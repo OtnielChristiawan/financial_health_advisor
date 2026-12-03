@@ -318,6 +318,12 @@ def _format_pct(val: float | None) -> str:
     return f"{sign}{val * 100:.1f}%"
 
 
+def _format_ratio_pct(val: float | None) -> str:
+    if val is None or not math.isfinite(val):
+        return "—"
+    return f"{val * 100:.1f}%"
+
+
 def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | None = None) -> dict[str, Any]:
     """
     Authoritative OWL/SWRL diagnosis generator.
@@ -396,7 +402,12 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
     prev_net_margin = prev.get("netMargin")
 
     net_profit = float(report.get("netProfit") or 0)
+    prev_net_profit = float(prev.get("netProfit") or 0) if prev else 0.0
     change_cash = float(report.get("changeCash") or 0)
+    cash_opening = float(report.get("cashOpening") or 0)
+    cash_closing = float(report.get("cashClosing") or 0)
+    assets_total = float(report.get("assetsTotal") or 0)
+    liabilities_total = float(report.get("liabilities") or 0)
     ocf = float(report.get("operatingCashFlow") or 0)
     equity = float(report.get("equity") or 0)
 
@@ -535,32 +546,148 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
     findings = []
     for fid, meta in findings_metadata.items():
         if fid in inferred_set:
-            # Build specific numeric evidence
+            # Build specific numeric evidence & visual comparison bars
             evidence = []
-            if fid in ("CostEscalation", "MarginPressure"):
+            comparisons = []
+            rev_tone = "neutral" if rev_growth >= 0 else "warning"
+
+            if fid == "CostEscalation":
+                evidence = [
+                    ["Pertumbuhan omzet", _format_pct(rev_growth)],
+                    ["Pertumbuhan COGS / HPP", _format_pct(cogs_growth)],
+                    ["HPP (COGS) periode lalu", _format_money(prev_cogs)],
+                    ["HPP (COGS) periode ini", _format_money(cogs)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan HPP (COGS)",
+                        "delta": _format_pct(cogs_growth),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_cogs), "display": _format_money(prev_cogs), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, cogs), "display": _format_money(cogs), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan Omzet Penjualan",
+                        "delta": _format_pct(rev_growth),
+                        "delta_tone": rev_tone,
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_rev), "display": _format_money(prev_rev), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, rev), "display": _format_money(rev), "tone": "ok"},
+                        ],
+                    },
+                ]
+            elif fid == "MarginPressure":
+                gm_diff = (float(gross_margin) - float(prev_gross_margin)) if (gross_margin is not None and prev_gross_margin is not None) else None
                 evidence = [
                     ["Pertumbuhan omzet", _format_pct(rev_growth)],
                     ["Pertumbuhan COGS", _format_pct(cogs_growth)],
-                    ["Gross margin periode ini", _format_pct(gross_margin)],
-                    ["Gross margin baseline lalu", _format_pct(prev_gross_margin)],
+                    ["Gross margin baseline lalu", _format_ratio_pct(prev_gross_margin)],
+                    ["Gross margin periode ini", _format_ratio_pct(gross_margin)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Gross Margin",
+                        "delta": _format_pct(gm_diff),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Baseline lalu", "value": max(0.0, float(prev_gross_margin or 0) * 100), "display": _format_ratio_pct(prev_gross_margin), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, float(gross_margin or 0) * 100), "display": _format_ratio_pct(gross_margin), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan HPP (COGS)",
+                        "delta": _format_pct(cogs_growth),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_cogs), "display": _format_money(prev_cogs), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, cogs), "display": _format_money(cogs), "tone": "warn"},
+                        ],
+                    },
                 ]
             elif fid == "OPEXPressure":
                 evidence = [
                     ["Pertumbuhan omzet", _format_pct(rev_growth)],
                     ["Pertumbuhan OPEX", _format_pct(opex_growth)],
+                    ["Total OPEX periode lalu", _format_money(prev_opex)],
                     ["Total OPEX periode ini", _format_money(opex)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Total OPEX",
+                        "delta": _format_pct(opex_growth),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_opex), "display": _format_money(prev_opex), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, opex), "display": _format_money(opex), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan Omzet Penjualan",
+                        "delta": _format_pct(rev_growth),
+                        "delta_tone": rev_tone,
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_rev), "display": _format_money(prev_rev), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, rev), "display": _format_money(rev), "tone": "ok"},
+                        ],
+                    },
                 ]
             elif fid == "MarketingEfficiencyReview":
                 evidence = [
                     ["Pertumbuhan omzet", _format_pct(rev_growth)],
                     ["Pertumbuhan biaya pemasaran", _format_pct(mkt_growth)],
+                    ["Biaya pemasaran periode lalu", _format_money(prev_mkt)],
                     ["Biaya pemasaran periode ini", _format_money(mkt)],
                 ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Biaya Pemasaran",
+                        "delta": _format_pct(mkt_growth),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_mkt), "display": _format_money(prev_mkt), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, mkt), "display": _format_money(mkt), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan Omzet Penjualan",
+                        "delta": _format_pct(rev_growth),
+                        "delta_tone": rev_tone,
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_rev), "display": _format_money(prev_rev), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, rev), "display": _format_money(rev), "tone": "ok"},
+                        ],
+                    },
+                ]
             elif fid == "ProfitPressure":
+                nm_diff = (float(net_margin) - float(prev_net_margin)) if (net_margin is not None and prev_net_margin is not None) else None
+                np_growth = ((net_profit - prev_net_profit) / abs(prev_net_profit)) if prev_net_profit != 0 else None
                 evidence = [
-                    ["Net margin periode ini", _format_pct(net_margin)],
-                    ["Net margin baseline lalu", _format_pct(prev_net_margin)],
-                    ["Laba bersih tercatat", _format_money(net_profit)],
+                    ["Net margin baseline lalu", _format_ratio_pct(prev_net_margin)],
+                    ["Net margin periode ini", _format_ratio_pct(net_margin)],
+                    ["Laba bersih periode lalu", _format_money(prev_net_profit)],
+                    ["Laba bersih periode ini", _format_money(net_profit)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Laba Bersih",
+                        "delta": _format_pct(np_growth),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_net_profit), "display": _format_money(prev_net_profit), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, net_profit), "display": _format_money(net_profit), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan Net Margin",
+                        "delta": _format_pct(nm_diff),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Baseline lalu", "value": max(0.0, float(prev_net_margin or 0) * 100), "display": _format_ratio_pct(prev_net_margin), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, float(net_margin or 0) * 100), "display": _format_ratio_pct(net_margin), "tone": "warn"},
+                        ],
+                    },
                 ]
             elif fid == "ProfitCashGap":
                 evidence = [
@@ -569,39 +696,136 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
                     ["Arus kas operasi", _format_money(ocf)],
                     ["Penarikan prive pemilik", _format_money(owner_draw)],
                 ]
+                comparisons = [
+                    {
+                        "title": "Laba Bersih vs Penurunan Kas",
+                        "delta": _format_money(change_cash),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Laba bersih", "value": max(0.0, net_profit), "display": _format_money(net_profit), "tone": "ok"},
+                            {"label": "Kas berkurang", "value": abs(min(0.0, change_cash)), "display": _format_money(change_cash), "tone": "warn"},
+                        ],
+                    },
+                    {
+                        "title": "Saldo Kas Awal vs Akhir",
+                        "delta": _format_money(change_cash),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Awal periode", "value": max(0.0, cash_opening), "display": _format_money(cash_opening), "tone": "prev"},
+                            {"label": "Akhir periode", "value": max(0.0, cash_closing), "display": _format_money(cash_closing), "tone": "warn"},
+                        ],
+                    },
+                ]
             elif fid == "LiquidityPressure":
                 evidence = [
+                    ["Saldo kas & bank awal", _format_money(cash_opening)],
+                    ["Saldo kas & bank akhir", _format_money(cash_closing)],
                     ["Perubahan kas bersih", _format_money(change_cash)],
-                    ["Saldo kas & bank akhir", _format_money(report.get("cashClosing", 0))],
                     ["Arus kas operasi", _format_money(ocf)],
                 ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Saldo Kas & Bank",
+                        "delta": _format_money(change_cash),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Awal periode", "value": max(0.0, cash_opening), "display": _format_money(cash_opening), "tone": "prev"},
+                            {"label": "Akhir periode", "value": max(0.0, cash_closing), "display": _format_money(cash_closing), "tone": "warn"},
+                        ],
+                    },
+                ]
             elif fid == "OwnerDrawLiquidityPressure":
+                draw_growth = ((owner_draw - prev_owner_draw) / prev_owner_draw) if prev_owner_draw > 0 else None
                 evidence = [
-                    ["Prive periode ini", _format_money(owner_draw)],
                     ["Prive bulan sebelumnya", _format_money(prev_owner_draw)],
+                    ["Prive periode ini", _format_money(owner_draw)],
                     ["Arus kas operasi (OCF)", _format_money(ocf)],
                     ["Perubahan kas bersih", _format_money(change_cash)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Prive Pemilik",
+                        "delta": _format_pct(draw_growth) if draw_growth is not None else _format_money(owner_draw - prev_owner_draw),
+                        "delta_tone": "critical",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, prev_owner_draw), "display": _format_money(prev_owner_draw), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, owner_draw), "display": _format_money(owner_draw), "tone": "crit"},
+                        ],
+                    },
+                    {
+                        "title": "Arus Kas Operasi vs Prive",
+                        "delta": "Prive > OCF",
+                        "delta_tone": "critical",
+                        "bars": [
+                            {"label": "Kas operasi", "value": max(0.0, ocf), "display": _format_money(ocf), "tone": "ok"},
+                            {"label": "Prive ditarik", "value": max(0.0, owner_draw), "display": _format_money(owner_draw), "tone": "crit"},
+                        ],
+                    },
                 ]
             elif fid == "LiquidityCritical":
                 runway_days = int(round(cash_runway * 30))
                 min_days = int(round(runway_min * 30))
                 evidence = [
-                    ["Estimasi cadangan kas (runway)", f"{runway_days} hari ({cash_runway:.1f} bulan)"],
                     ["Batas aman minimum (policy)", f"{min_days} hari ({runway_min:.1f} bulan)"],
-                    ["Perubahan kas periode ini", _format_money(change_cash)],
-                    ["Saldo kas akhir", _format_money(report.get("cashClosing", 0))],
+                    ["Estimasi cadangan kas (runway)", f"{runway_days} hari ({cash_runway:.1f} bulan)"],
+                    ["Saldo kas & bank awal", _format_money(cash_opening)],
+                    ["Saldo kas & bank akhir", _format_money(cash_closing)],
+                ]
+                comparisons = [
+                    {
+                        "title": "Cadangan Kas (Runway) vs Batas Aman",
+                        "delta": f"{runway_days} hr < {min_days} hr",
+                        "delta_tone": "critical",
+                        "bars": [
+                            {"label": "Batas aman", "value": max(0.0, runway_min), "display": f"{min_days} hari", "tone": "prev"},
+                            {"label": "Runway kini", "value": max(0.0, cash_runway), "display": f"{runway_days} hari", "tone": "crit"},
+                        ],
+                    },
+                    {
+                        "title": "Perbandingan Saldo Kas & Bank",
+                        "delta": _format_money(change_cash),
+                        "delta_tone": "critical",
+                        "bars": [
+                            {"label": "Awal periode", "value": max(0.0, cash_opening), "display": _format_money(cash_opening), "tone": "prev"},
+                            {"label": "Akhir periode", "value": max(0.0, cash_closing), "display": _format_money(cash_closing), "tone": "crit"},
+                        ],
+                    },
                 ]
             elif fid == "NegativeEquityState":
                 evidence = [
+                    ["Total aset tercatat", _format_money(assets_total)],
+                    ["Total kewajiban tercatat", _format_money(liabilities_total)],
                     ["Total ekuitas tercatat", _format_money(equity)],
-                    ["Status solvabilitas", "Defisit Modal (Ekuitas Negatif / Technically Insolvent)"],
-                    ["Catatan kepatuhan", "Indikasi teknis akuntansi SAK EMKM, bukan nasihat hukum."],
+                    ["Status solvabilitas", "Defisit Modal (Technically Insolvent)"],
+                ]
+                comparisons = [
+                    {
+                        "title": "Perbandingan Aset vs Kewajiban",
+                        "delta": _format_money(equity),
+                        "delta_tone": "critical",
+                        "bars": [
+                            {"label": "Total aset", "value": max(0.0, assets_total), "display": _format_money(assets_total), "tone": "ok"},
+                            {"label": "Kewajiban", "value": max(0.0, liabilities_total), "display": _format_money(liabilities_total), "tone": "crit"},
+                        ],
+                    },
                 ]
             elif fid == "PersistentMarginPressure":
+                gm_diff = (float(gross_margin) - float(prev_gross_margin)) if (gross_margin is not None and prev_gross_margin is not None) else None
                 evidence = [
-                    ["Gross margin periode ini", _format_pct(gross_margin)],
-                    ["Gross margin periode lalu", _format_pct(prev_gross_margin)],
-                    ["Persistensi", "Tekanan margin berulang selama 2 bulan berturut-turut"],
+                    ["Gross margin periode lalu", _format_ratio_pct(prev_gross_margin)],
+                    ["Gross margin periode ini", _format_ratio_pct(gross_margin)],
+                    ["Persistensi", "Tekanan margin berulang 2 bulan berturut-turut"],
+                ]
+                comparisons = [
+                    {
+                        "title": "Persistensi Gross Margin",
+                        "delta": _format_pct(gm_diff),
+                        "delta_tone": "warning",
+                        "bars": [
+                            {"label": "Periode lalu", "value": max(0.0, float(prev_gross_margin or 0) * 100), "display": _format_ratio_pct(prev_gross_margin), "tone": "prev"},
+                            {"label": "Periode ini", "value": max(0.0, float(gross_margin or 0) * 100), "display": _format_ratio_pct(gross_margin), "tone": "warn"},
+                        ],
+                    },
                 ]
 
             # Construct dynamic explanation chain from inferred intermediate classes
@@ -682,6 +906,7 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
                 "rule": meta["rule"],
                 "explanation": meta["explanation"],
                 "evidence": evidence,
+                "comparisons": comparisons,
                 "chain": chain,
                 "advice": meta["advice"],
                 "is_persistent": (fid == "MarginPressure" and "PersistentMarginPressure" in inferred_set),

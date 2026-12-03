@@ -134,7 +134,7 @@
 }
 .top-avatar { border:0; cursor:pointer; }
 .report-data-note { margin: 13px 0 0; }
-.reasoner-pill { margin-top:10px; padding:8px 10px; border-radius:6px; background:#f5f8f3; color:#6b786d; font-size:9px; }
+.reasoner-pill { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: #f3f7f1; border: 1px solid #e1eadf; color: #4d5d50; font-size: 12.5px; line-height: 1.5; }
 .reasoner-pill.error { background:#fff0ee; color:#9b5954; }
 .transaction-form { margin-top:14px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .transaction-form .field-wide { grid-column:1/-1; }
