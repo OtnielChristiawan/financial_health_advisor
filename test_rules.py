@@ -226,5 +226,13 @@ print("   Sep not flagged (WHY-NOT): OPEXPressure, OwnerDrawLiquidityPressure, L
 print("   Sep cost drivers:", sorted(m.hasCategoryName for m in sep.hasCostDriver))
 print("   Sep investigation areas:", sorted(a.name for a in sep.recommendsInvestigation))
 
+# 28. Complex Role Inclusion (R / property chain): hasState o forPeriod -> hasFinancialPeriod
+total += 1
+demo_biz = getattr(onto_demo, "Demo_WarkopKusuma", None) or getattr(onto, "Demo_WarkopKusuma", None)
+inferred_periods = {p.name for p in demo_biz.hasFinancialPeriod}
+ok = {"Demo_Period_2026_08", "Demo_Period_2026_09"}.issubset(inferred_periods)
+fails += (not ok)
+print(f"{'OK' if ok else 'XX'}{'PropertyChain (R): hasState o forPeriod -> hasFinancialPeriod':62} {sorted(inferred_periods)}")
+
 print(f"\n{total - fails}/{total} passed")
 sys.exit(1 if fails else 0)
