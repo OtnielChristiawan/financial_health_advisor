@@ -220,6 +220,10 @@ oprop("hasState", "Business", "MonthlyFinancialState", "Business has a monthly s
 oprop("stateOf", "MonthlyFinancialState", "Business", functional=True)
 oprop("hasCurrentState", "Business", "MonthlyFinancialState", "Current active monthly state of the business.", functional=True)
 oprop("forPeriod", "MonthlyFinancialState", "Period", "Month that the state describes.", functional=True)
+oprop("hasFinancialPeriod", "Business", "Period", "Financial period associated with the business via its monthly states (inferred by property chain).")
+chain_lst = BNode()
+Collection(g, chain_lst, [NS["hasState"], NS["forPeriod"]])
+g.add((NS["hasFinancialPeriod"], OWL.propertyChainAxiom, chain_lst))
 oprop("previousPeriod", "Period", "Period", "The month before this one.", functional=True)
 
 # Transitive temporal ordering between Periods
