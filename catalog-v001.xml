@@ -2,12 +2,11 @@
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
     <uri id="User Entered Import Resolution" name="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system" uri="Finance_Health_Demo.owl"/>
     <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public">
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dc.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dc.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcam.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcam.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcmitype.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcmitype.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcterms.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcterms.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="http://www.semanticweb.org/otniel/ontologies/2026/9/financial-health-expert-system" uri="Finance_Health_Demo.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="duplicate:http://www.w3.org/2002/07/owl" uri=".venv/Lib/site-packages/owlready2/ontos/owlready_editor.owl"/>
-        <uri id="Automatically generated entry, Timestamp=1797253799053" name="duplicate:http://www.w3.org/2002/07/owl" uri=".venv/Lib/site-packages/owlready2/ontos/owlready_ontology.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dc.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dc.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcam.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcam.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcmitype.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcmitype.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="http://triplr.org/rdf/bloody-byte.net/rdf/dc_owl2dl/dcterms.ttl" uri=".venv/Lib/site-packages/owlready2/ontos/dcterms.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="duplicate:http://www.w3.org/2002/07/owl" uri=".venv/Lib/site-packages/owlready2/ontos/owlready_editor.owl"/>
+        <uri id="Automatically generated entry, Timestamp=1797260053955" name="duplicate:http://www.w3.org/2002/07/owl" uri=".venv/Lib/site-packages/owlready2/ontos/owlready_ontology.owl"/>
     </group>
 </catalog>

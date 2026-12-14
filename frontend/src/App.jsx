@@ -16,7 +16,7 @@ const TITLES = {
 
     reports: "Laporan keuangan",
 
-    analysis: "Analisis KBR",
+    analysis: "Analisis Keuangan",
 
     assets: "Aset usaha",
 
@@ -890,7 +890,7 @@ function App() {
 
     const healthStatus = useMemo(() => {
 
-        if (!diagnosis) return { key: "limited", label: "Menghitung…", level: "limited", desc: "Menghubungkan ke reasoner backend..." };
+        if (!diagnosis) return { key: "limited", label: "Menghitung…", level: "limited", desc: "Sedang menganalisis data keuangan..." };
 
         return {
 
@@ -1116,7 +1116,7 @@ function App() {
 
         }
 
-        return <div className="app-loading">Menghitung laporan & diagnosa KBR di backend…</div>;
+        return <div className="app-loading">Menyiapkan laporan & analisis keuangan…</div>;
 
     }
 
@@ -1130,7 +1130,7 @@ function App() {
 
         ["reports", "▤", "Laporan keuangan"],
 
-        ["analysis", "✳", "Analisis KBR"],
+        ["analysis", "✳", "Analisis Keuangan"],
 
         ["assets", "▧", "Aset usaha"],
 
@@ -1174,8 +1174,6 @@ function App() {
 
                         {key === "closing" && <span className="nav-pill" style={{ background: "#e8f5ec", color: "#2d754e" }}>SAK</span>}
 
-                        {key === "analysis" && <span className="nav-pill">OWL</span>}
-
                     </button>
 
                 ))}
@@ -1200,9 +1198,9 @@ function App() {
 
                     <span className="help-spark">✦</span>
 
-                    <strong>Sistem Pakar SAK EMKM.</strong>
+                    <strong>Asisten Keuangan UMKM.</strong>
 
-                    <p>Integrasi akuntansi periodik F&B dan penalaran OWL/SWRL Pellet.</p>
+                    <p>Pantau laporan usaha F&B dan deteksi dini kesehatan keuangan bisnis Anda.</p>
 
                     <button onClick={() => setPage("analysis")}>Lihat cara kerja <span>→</span></button>
 
@@ -1246,7 +1244,7 @@ function App() {
 
                         className={`health-status-badge ${healthStatus.level}`}
 
-                        title={`Status Keuangan: ${healthStatus.label} (${healthStatus.desc || "Buka Analisis KBR"}). Klik untuk membuka penalaran sistem.`}
+                        title={`Status Keuangan: ${healthStatus.label} (${healthStatus.desc || "Buka Analisis Keuangan"}). Klik untuk melihat rincian.`}
 
                         onClick={() => setPage("analysis")}
 
@@ -1306,7 +1304,7 @@ function App() {
 
                                 <button className="user-dropdown-item" role="menuitem" onClick={() => { setPage("analysis"); setShowUserMenu(false); }}>
 
-                                    <span>✳</span> Analisis KBR
+                                    <span>✳</span> Analisis Keuangan
 
                                 </button>
 
@@ -1334,7 +1332,7 @@ function App() {
 
             <div className="page-content">{renderPage()}</div>
 
-            <footer className="app-footer"><span>RuangUsaha {new Date().getFullYear()} · Asisten keuangan & sistem pakar UMKM F&B</span><span>Sesuai standar SAK EMKM & inferensi OWL 2 DL / SWRL.</span>{demoSession && <button className="panel-link" onClick={handleSignOut}>Keluar dari akun demo</button>}</footer>
+            <footer className="app-footer"><span>RuangUsaha {new Date().getFullYear()} · Asisten keuangan & pembukuan UMKM F&B</span><span>Sesuai standar pembukuan SAK EMKM.</span>{demoSession && <button className="panel-link" onClick={handleSignOut}>Keluar dari akun demo</button>}</footer>
 
         </main>
 
@@ -1750,17 +1748,17 @@ function Stats({ report }) {
 
 function ReasonerStatus({ reasoner }) {
 
-    if (reasoner.status === "loading") return <div className="reasoner-pill">Mengirim fakta ke knowledge base OWL/Pellet…</div>;
+    if (reasoner.status === "loading") return <div className="reasoner-pill">Sedang memeriksa kondisi keuangan usahamu…</div>;
 
     if (reasoner.status === "ok") {
 
         const visible = reasoner.result.inferred.filter((name) => ["CostEscalation", "MarginPressure", "OPEXPressure", "MarketingEfficiencyReview", "ProfitPressure", "ProfitCashGap", "LiquidityPressure", "OwnerDrawLiquidityPressure", "LiquidityCritical"].includes(name));
 
-        return <div className="reasoner-pill"><strong>{reasoner.result.engine} aktif</strong> · {reasoner.result.java} · {visible.length ? visible.join(", ") : "tidak ada anomali"} · {reasoner.result.elapsed_ms} ms</div>;
+        return <div className="reasoner-pill"><strong>Pemeriksaan otomatis selesai</strong> · {visible.length ? `${visible.length} hal perlu diperhatikan` : "Semua indikator dalam kondisi wajar"}</div>;
 
     }
 
-    return <div className={`reasoner-pill ${reasoner.status === "error" ? "error" : ""}`}>{reasoner.status === "error" ? `Reasoner OWL error: ${reasoner.error}` : reasoner.error || "Reasoner menunggu data pembanding."}</div>;
+    return <div className={`reasoner-pill ${reasoner.status === "error" ? "error" : ""}`}>{reasoner.status === "error" ? `Pemeriksaan terkendala: ${reasoner.error}` : reasoner.error || "Menunggu data minimal 2 bulan untuk membandingkan tren."}</div>;
 
 }
 
@@ -2884,7 +2882,7 @@ function Dashboard({ data, report, trend, diagnosis, period, setPeriod, months, 
 
             <section className={`health-card ${diagnosis?.level === "healthy" ? "health-ok" : "health-warning"}`}>
 
-                <div className="health-label"><i />SISTEM PAKAR OWL/PELLET</div>
+                <div className="health-label"><i />RINGKASAN KESEHATAN KEUANGAN</div>
 
                 <h2 className="health-title" style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                     {diagnosis?.status_label || "Evaluasi Keuangan"}
@@ -2897,7 +2895,7 @@ function Dashboard({ data, report, trend, diagnosis, period, setPeriod, months, 
 
                 <p className="health-copy">{diagnosis?.summary || "Menghitung data..."}</p>
 
-                <button className="health-link" onClick={() => setPage("analysis")}>Buka analisis KBR lengkap →</button>
+                <button className="health-link" onClick={() => setPage("analysis")}>Lihat rincian analisis lengkap →</button>
 
                 <ReasonerStatus reasoner={reasoner} />
 
@@ -4641,11 +4639,11 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
         <PageHeading
 
-            eyebrow="KNOWLEDGE-BASED REASONING (KBR)"
+            eyebrow="ANALISIS KESEHATAN KEUANGAN"
 
-            title="Sistem Pakar Kesehatan Finansial"
+            title="Diagnosis Kesehatan Keuangan"
 
-            subtitle="Setiap indikasi terhubung secara logis ke aturan OWL/SWRL, bukti fakta numerik, rantai penalaran, dan rekomendasi aksi operasional."
+            subtitle="Setiap temuan dilengkapi bukti angka perbandingan periode, alur penyebab, dan saran langkah perbaikan untuk usaha Anda."
 
             actions={<MonthPicker value={period} onChange={setPeriod} months={months} />}
 
@@ -4666,7 +4664,7 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
                     )}
                 </strong>
 
-                <p>{diag?.summary || "Menghubungkan ke reasoner OWL/Pellet..."}</p>
+                <p>{diag?.summary || "Sedang memeriksa kondisi keuangan usahamu..."}</p>
 
             </div>
 
@@ -4712,7 +4710,7 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
                         <div>
 
-                            <span className="eyebrow">{finding.domain?.toUpperCase()} · ATURAN {finding.rule}</span>
+                            <span className="eyebrow">{finding.domain?.toUpperCase()}</span>
 
                             <h3 style={{ marginTop: 6, display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                                 {finding.title}
@@ -4819,7 +4817,7 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
             <div className="why-not section-gap">
 
-                <strong>WHY-NOT · Mengapa kondisi risiko lain tidak disimpulkan?</strong>
+                <strong>Catatan Pemeriksaan · Kondisi risiko lain yang dinyatakan aman</strong>
 
                 <ul style={{ margin: "6px 0 0 16px", padding: 0 }}>
 
@@ -4829,7 +4827,7 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
                 <small style={{ display: "block", marginTop: 8, color: "#8a968c" }}>
 
-                    Sistem menganut Open World Assumption: ketiadaan bukti anomali tidak otomatis dianggap sebagai bisnis sehat tanpa pemenuhan kriteria evaluasi lengkap.
+                    Pemeriksaan dilakukan secara hati-hati: usaha hanya dinyatakan aman apabila data transaksi dan pembanding bulannya sudah tersedia lengkap.
 
                 </small>
 
@@ -4839,7 +4837,7 @@ function Analysis({ diagnosis, report, period, setPeriod, months, reasoner }) {
 
         <div className="report-note section-gap">
 
-            Analisis inferensi dijalankan secara matematis menggunakan Pellet Reasoner pada model ontologi <code>Finance_Health_Expert_System_v2.owl</code>. Rekomendasi di atas disesuaikan dengan karakteristik operasional UMKM F&B.
+            Analisis kesehatan keuangan ini dihitung secara otomatis berdasarkan catatan transaksi, perbandingan periode, dan standar pembukuan UMKM F&B.
 
         </div>
 
@@ -5110,7 +5108,7 @@ function Settings({ data, setData, notify, onSignOut }) {
                 <div style={{ marginBottom: 16 }}>
                     <h2 className="panel-title" style={{ margin: 0 }}>Kategori Pengeluaran & Rekomendasi OPEX</h2>
                     <p className="panel-caption" style={{ margin: "4px 0 0" }}>
-                        Atur turunan biaya untuk COGS, OPEX, dan Non-Operasional. Sistem dan mesin inferensi (Pellet Reasoner) otomatis memetakan biaya ke formula laba rugi dan penalaran kesehatan finansial.
+                        Atur turunan biaya untuk COGS, OPEX, dan Non-Operasional. Sistem otomatis memetakan kategori biaya ke laporan laba rugi dan analisis kesehatan keuangan.
                     </p>
                 </div>
 
