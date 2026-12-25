@@ -365,8 +365,8 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
             },
             "findings": [],
             "why_not": [
-                "Aturan inferensi SWRL berbasis komparasi tren (pertumbuhan omzet, margin, dan biaya) membutuhkan data bulan sebelumnya.",
-                "Sistem menganut Open World Assumption: ketiadaan data tidak dianggap sebagai kondisi sehat.",
+                "Analisis perbandingan tren (pertumbuhan omzet, margin, dan biaya) membutuhkan data bulan sebelumnya.",
+                "Usaha belum dapat dinyatakan aman sebelum data transaksi pembanding tersedia secara lengkap.",
             ],
             "cost_drivers": [],
             "recommendations": [
@@ -517,20 +517,20 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
     except Exception as err:
         return {
             "status": "REASONER_ERROR",
-            "status_label": "Penalaran Terkendala",
+            "status_label": "Pemeriksaan Terkendala",
             "level": "warning",
-            "summary": f"Reasoner mengalami kendala pada penalaran ontologi: {str(err)}",
+            "summary": f"Sistem mengalami kendala saat menganalisis data keuangan: {str(err)}",
             "data_completeness": {
                 "is_comparable": is_comparable,
                 "has_previous": bool(prev),
                 "is_provisional": is_provisional,
                 "is_closed": is_closed,
-                "notes": notes + [f"Reasoner error: {str(err)}"],
+                "notes": notes + [f"Kendala sistem: {str(err)}"],
             },
             "findings": [],
-            "why_not": [f"Terjadi kesalahan saat mengeksekusi reasoner Pellet: {str(err)}"],
+            "why_not": [f"Terjadi kendala saat memproses analisis keuangan: {str(err)}"],
             "cost_drivers": [],
-            "recommendations": ["Periksa kembali data numerik input atau restart engine reasoner."],
+            "recommendations": ["Periksa kembali angka transaksi atau muat ulang halaman."],
             "inferred_classes": [],
             "business_status": [],
             "persistent_findings": [],
@@ -925,28 +925,28 @@ def diagnose_finance(report: dict[str, Any], previous_report: dict[str, Any] | N
         status = "WASPADA"
         status_label = "Perlu Diperiksa"
         level = "warning"
-        summary = f"Terdeteksi {len(findings)} indikasi perhatian keuangan berdasarkan penalaran aturan SWRL/OWL. Telusuri bukti dan rekomendasi di bawah."
+        summary = f"Ditemukan {len(findings)} hal pada keuangan usaha yang perlu diperhatikan. Simak rincian angka dan saran perbaikannya di bawah."
     else:
         status = "SEHAT"
         status_label = "Kondisi Sehat"
         level = "healthy"
-        summary = "Tidak ada indikasi risiko signifikan yang terdeteksi oleh aturan SWRL/OWL. Rasio margin, biaya, dan likuiditas berada dalam batas wajar historis."
+        summary = "Tidak ditemukan tanda-tanda masalah keuangan. Margin keuntungan, biaya operasional, dan arus kas berada dalam kondisi wajar."
 
     why_not = []
     for fid, meta in findings_metadata.items():
         if fid not in inferred_set:
             if fid == "CostEscalation":
-                why_not.append("CostEscalation tidak disimpulkan karena pertumbuhan COGS tidak melebihi pertumbuhan omzet.")
+                why_not.append("Biaya bahan baku (HPP) terkendali karena pertumbuhannya tidak melebihi pertumbuhan omzet.")
             elif fid == "MarginPressure":
-                why_not.append("MarginPressure tidak disimpulkan karena gross margin tidak turun di bawah baseline historis bersamaan dengan eskalasi COGS.")
+                why_not.append("Margin laba kotor masih aman dan belum mengalami tekanan di bawah batas wajar.")
             elif fid == "OPEXPressure":
-                why_not.append("OPEXPressure tidak disimpulkan karena beban operasional tumbuh terkendali di bawah omzet.")
+                why_not.append("Beban operasional (OPEX) masih terkendali di bawah laju pertumbuhan omzet.")
             elif fid == "LiquidityCritical":
-                why_not.append(f"LiquidityCritical tidak disimpulkan karena cadangan kas ({int(round(cash_runway * 30))} hari / {cash_runway:.1f} bulan) masih berada di atas batas minimum {int(round(runway_min * 30))} hari ({runway_min:.1f} bulan).")
+                why_not.append(f"Cadangan kas masih aman ({int(round(cash_runway * 30))} hari / {cash_runway:.1f} bulan), di atas batas minimum {int(round(runway_min * 30))} hari ({runway_min:.1f} bulan).")
             elif fid == "OwnerDrawLiquidityPressure":
-                why_not.append("OwnerDrawPressure tidak disimpulkan karena penarikan prive pemilik masih tertutup oleh arus kas operasional.")
+                why_not.append("Pengambilan dana pemilik (prive) masih aman dan tertutup oleh arus kas operasional.")
             elif fid == "PersistentMarginPressure" and "MarginPressure" in inferred_set:
-                why_not.append("PersistentMarginPressure tidak disimpulkan karena tekanan margin belum terbukti terjadi secara berulang lintas periode.")
+                why_not.append("Tekanan margin belum terbukti terjadi secara berulang antar-periode.")
 
     return {
         "status": status,
